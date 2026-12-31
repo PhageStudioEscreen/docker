@@ -20,6 +20,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Check firmware workspace and release verifier
+        run: |
+          python3 -B -m unittest scripts.test_dev_image
+          BOARDDUET_IMAGE=escreen-candidate docker compose -f firmware/compose.yaml config --quiet
       - name: Build from the recipe only
         run: |
           docker build --platform linux/amd64 --label "org.opencontainers.image.revision=$GITHUB_SHA" \

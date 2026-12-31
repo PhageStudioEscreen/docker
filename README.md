@@ -29,3 +29,9 @@ bash verify.sh escreen-candidate
 推送到 main、提交 PR 或手动运行 Actions 会构建并验证镜像。推送新的 `v主.次.修订` 标签（例如 `v1.0.0`）会在验证通过后将同一镜像推送至 GHCR，生成版本标签并更新 `22.04` 别名。每次发布使用新版本号。正式客户端按构建摘要固定版本，不自动跟随别名。
 
 检查覆盖基础系统、编译工具、SDL 虚拟显示、空工程目录和家目录跨容器保留，不代替完整固件构建或实机验收。
+
+## BoardDuet 资源
+
+本仓库维护 [Dockerfile](Dockerfile)、[构建上下文排除规则](.dockerignore)、[固件工作区](firmware/compose.yaml) 和[匿名拉取验收](scripts/verify_dev_image.py)。镜像不含工程或 SDK。手动使用 Compose 时，先将 `BOARDDUET_IMAGE` 设为已在本机验收的镜像 ID，然后运行 `docker compose -f firmware/compose.yaml up -d --no-build --pull never --no-recreate`。项目名与家目录卷保持不变。
+
+发布镜像后，在有本机 Docker 的环境执行 `python3 scripts/verify_dev_image.py X.Y.Z sha256:摘要`。通过后在 [SDK 仓库](https://github.com/PhageStudioEscreen/sdk) 更新配套开发资源清单，锁定镜像、配方和工作区文件的提交及摘要。工作区使用 JSON 形式的 Compose，不接受主机绑定、外部配置文件、构建指令或特权设置。修改工作区无需重建镜像。

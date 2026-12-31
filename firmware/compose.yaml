@@ -1,0 +1,17 @@
+{
+  "name": "boardduet-firmware",
+  "services": {
+    "ubuntu": {
+      "platform": "linux/amd64",
+      "image": "${BOARDDUET_IMAGE:?Select a verified ESCREEN development image}",
+      "pull_policy": "never",
+      "working_dir": "/home/builder/rk3506",
+      "init": true,
+      "command": ["sleep", "infinity"],
+      "cap_drop": ["ALL"],
+      "security_opt": ["no-new-privileges:true"],
+      "volumes": ["home:/home/builder"]
+    }
+  },
+  "volumes": {"home": {}}
+}
